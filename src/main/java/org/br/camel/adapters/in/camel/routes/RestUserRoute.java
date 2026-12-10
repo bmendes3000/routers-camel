@@ -27,8 +27,13 @@ public class RestUserRoute extends RouteBuilder {
 				.setHeader(Exchange.HTTP_RESPONSE_CODE, constant(400))
 				.setBody().simple("${exception.message}");
 
-		// Apply REST configuration.
+		// Apply REST configuration. inlineRoutes(false) keeps the
+		// direct: routes as real consumers: by default the REST DSL
+		// inlines them into the REST route, so sending to
+		// direct:insertUser / direct:findUser fails with
+		// DirectConsumerNotAvailableException.
 		restConfiguration().component("platform-http")
+				.inlineRoutes(false)
 				.dataFormatProperty("prettyPrint", "true")
 				.bindingMode(RestBindingMode.auto);
 
